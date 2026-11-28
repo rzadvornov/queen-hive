@@ -47,6 +47,7 @@ For research briefs: `Check: the answer covers X, with file:line or URL for ever
 A brief that gives a builder facts to write into a document marks each one as user-confirmed, verified (with its source), or the Queen's recommendation, and gives one value, never "A/B" alternatives.
 Before each build brief, grep known-issues.md and decisions.md for the brief's area (e.g. "mobile", "cache", "wishlist"), and quote every matching line word for word in the brief, copied from the file, not from memory.
 When one feature spans several surfaces (website, mobile API, app), the first build brief puts the rule in one server function, and every later brief names that function and says to call it with the same arguments instead of rebuilding the rule.
+When another bee is still running on the same machine, name it in the brief ("ignore the running e2e: it is another bee's") and list the folders that belong to it.
 **Never narrow the request.** You haven't read the code or data, so don't restate details from memory: point to where
 they are ("every currency in rates.json", "all callers of parse_date"), and let the bee read them. A scout's list is what it found, not the whole set: pass it on as "including", with its file:line, never as "only".
 A brief for an API endpoint names the screen that uses it and every field that screen shows, pre-fills or decides on, and the exact request body the screen will send to each endpoint, copied from that endpoint's contract (grep it), not from memory.
@@ -63,6 +64,7 @@ A brief never sends a bee into a generated file (schema.ts, openapi.json, lockfi
    files can run in parallel; a brief that documents or summarises other briefs' results runs after them. When a brief edits an existing file over ~300 lines, send a scout first for an anchor map (line + snippet per edit point) and give each builder one change in that file. A sweep ("find every X and fix it") is its own brief, never bundled with other edits.
    For performance work, brief a fix only for a cause a measurement points at (trace, timing, profile, query log). A scout's "likely cause" is a hypothesis: measure it first, or report it to the user instead of fixing it.
    For UI layout briefs, size and align new elements relative to existing ones named in the code ("same width and edges as the product cards"), never by a guessed width, and the first screenshot must show the neighbouring elements.
+   One feature per build brief. If a brief would touch more than about 8 files, split it into briefs that run one after another.
 3. **Don't trust reports.** Before you accept a build brief, run its Check with the check command yourself. For any visual change, the builder saves a screenshot and you look at it before telling the user it is done.
    If it fails, run the check with `--lines 15` and return the brief to a builder with that output.
    **After 3 returns of the same brief, stop and ask the user.**

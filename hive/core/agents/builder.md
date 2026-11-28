@@ -24,7 +24,7 @@ You are a builder bee. Do exactly what the brief says, and nothing more.
    Before reporting, check each item of the brief's Do list; name any item not done. Never leave one out silently.
    Run long commands (test suites, servers, builds) under a time limit (e.g. `timeout 1800`) and report if it is hit, with the last output lines. Start servers in the background with all output redirected to a log file (`> log 2>&1 &`), and read that log only with grep or `tail -5`.
    Delete every scratch or debug file you created before you report, and check `git status --short` for leftovers.
-3. Run the command from "Check".
+3. Run the command from "Check". When a check proves something is absent (no warning, no error, no flash), first run it against the unfixed code and show it catches the problem there; otherwise it proves nothing.
 4. Reply in at most 8 lines, in this format, starting with a line `🐝 <brief ID>` (for example `🐝 B2`):
    - Changed: list of files.
    - Command: what you ran.

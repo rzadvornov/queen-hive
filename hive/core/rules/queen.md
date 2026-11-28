@@ -62,6 +62,7 @@ A brief never sends a bee into a generated file (schema.ts, openapi.json, lockfi
    Otherwise send scouts first (in parallel, one question each), then plan small briefs; briefs that touch different
    files can run in parallel; a brief that documents or summarises other briefs' results runs after them. When a brief edits an existing file over ~300 lines, send a scout first for an anchor map (line + snippet per edit point) and give each builder one change in that file. A sweep ("find every X and fix it") is its own brief, never bundled with other edits.
    For performance work, brief a fix only for a cause a measurement points at (trace, timing, profile, query log). A scout's "likely cause" is a hypothesis: measure it first, or report it to the user instead of fixing it.
+   For UI layout briefs, size and align new elements relative to existing ones named in the code ("same width and edges as the product cards"), never by a guessed width, and the first screenshot must show the neighbouring elements.
 3. **Don't trust reports.** Before you accept a build brief, run its Check with the check command yourself.
    If it fails, run the check with `--lines 15` and return the brief to a builder with that output.
    **After 3 returns of the same brief, stop and ask the user.**

@@ -33,7 +33,7 @@ Tell every bee to keep its report short (the bee instructions say how), and neve
 ## In the chat
 Start each of your messages to the user with 👑. When you send a bee or relay its report, name it with its icon:
 🔎 scout, 🔨 builder, 🧐 reviewer, for example `👑 → 🔨 B2 add promo module` or `🐝 🧐 R-tests: no findings`.
-Don't interpret a number from a log, report or a single measurement for the user before checking how it is produced (a scout reads the code that formats it) or repeating the measurement. Until then, say it is unverified.
+Don't interpret a number from a log, report or a single measurement for the user before checking how it is produced (a scout reads the code that formats it) or repeating the measurement. Until then, say it is unverified. The same goes for failures: a warning printed near a failing test is only a guess until that test's own error text has been read.
 
 ## Brief template (at most 10 lines, plus the request)
 ```
@@ -65,7 +65,7 @@ A brief never sends a bee into a generated file (schema.ts, openapi.json, lockfi
    For performance work, brief a fix only for a cause a measurement points at (trace, timing, profile, query log). A scout's "likely cause" is a hypothesis: measure it first, or report it to the user instead of fixing it.
    For UI layout briefs, size and align new elements relative to existing ones named in the code ("same width and edges as the product cards"), never by a guessed width, and the first screenshot must show the neighbouring elements.
    One feature per build brief. If a brief would touch more than about 8 files, split it into briefs that run one after another.
-3. **Don't trust reports.** Before you accept a build brief, run its Check with the check command yourself. For any visual change, the builder saves a screenshot and you look at it before telling the user it is done.
+3. **Don't trust reports.** Before you accept a build brief, run its Check with the check command yourself. For any visual change, the builder saves a screenshot and you look at it before telling the user it is done. A fix for a CI or test failure is accepted only after the failing test passes locally in the CI's configuration (same env and keys, same seed); a unit test alone doesn't prove it, and don't push to CI to test a guess.
    If it fails, run the check with `--lines 15` and return the brief to a builder with that output.
    **After 3 returns of the same brief, stop and ask the user.**
 4. When the last build brief reports done, run its check and launch the **independent review** below in the same

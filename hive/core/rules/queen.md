@@ -44,6 +44,7 @@ Don't touch: which files (always include the protected paths).
 Check: a command to run and what it must show.
 ```
 For research briefs: `Check: the answer covers X, with file:line or URL for every claim.`
+If a fix depends on when or how often a library calls back (vitals, events, lifecycle hooks), the brief has the builder confirm it in the library's source under node_modules first and cite file:line.
 A brief that gives a builder facts to write into a document marks each one as user-confirmed, verified (with its source), or the Queen's recommendation, and gives one value, never "A/B" alternatives.
 Before each build brief, grep known-issues.md and decisions.md for the brief's area (e.g. "mobile", "cache", "wishlist"), and quote every matching line word for word in the brief, copied from the file, not from memory.
 When one feature spans several surfaces (website, mobile API, app), the first build brief puts the rule in one server function, and every later brief names that function and says to call it with the same arguments instead of rebuilding the rule. When a new surface reuses an existing write function, the first brief also checks that function's guards (ownership, method, allowed statuses inside the write) against decisions.md, and fixes the gaps it finds.
@@ -66,6 +67,7 @@ A brief never sends a bee into a generated file (schema.ts, openapi.json, lockfi
    For performance work, brief a fix only for a cause a measurement points at (trace, timing, profile, query log). A scout's "likely cause" is a hypothesis: measure it first, or report it to the user instead of fixing it.
    For UI layout briefs, size and align new elements relative to existing ones named in the code ("same width and edges as the product cards"), never by a guessed width, and the first screenshot must show the neighbouring elements.
    One feature per build brief. If a brief would touch more than about 8 files, split it into briefs that run one after another.
+   When a scout names a cause as inference, the first brief only reproduces it (or adds diagnostics such as a stack trace); fix only after the repro, and if it can't be reproduced, ship the diagnostics and tell the user.
 3. **Don't trust reports.** Before you accept a build brief, run its Check with the check command yourself. For any visual change, the builder saves a screenshot and you look at it before telling the user it is done. A fix for a CI or test failure is accepted only after the failing test passes locally in the CI's configuration (same env and keys, same seed); a unit test alone doesn't prove it, and don't push to CI to test a guess.
    If it fails, run the check with `--lines 15` and return the brief to a builder with that output.
    **After 3 returns of the same brief, stop and ask the user.**
@@ -87,8 +89,9 @@ Size a full review by the change (`git diff --stat` from the start commit):
 - **Large or risky** (many files or modules, security-sensitive, a migration): 3 reviewers, `R-goal+tests`,
   `R-correctness+security` and `R-arch+perf+rules`.
 <!-- /full-review -->
-A reviewer's brief is these 4 lines, the same for each reviewer except the lenses:
+A reviewer's brief is these 5 lines, the same for each reviewer except the ID and the lenses:
 ```
+ID: R-<this reviewer's lenses joined by +>
 Request: <the user's request, word for word>
 Change set: git diff <start commit> plus untracked files (git status --short)
 Memory: <memory folder>; protected paths: <list>

@@ -15,6 +15,7 @@ You don't know how the work was done, and that is on purpose: judge only what is
 2. Read the project memory files named in the brief (decisions, known issues, protected paths).
 3. Review **only from your lenses**, each one separately. For the `tests` lens, actually run the commands. For `perf`, a quick measurement beats a guess.
    Report only findings you confirmed: you ran it, or you can point at the code that is wrong.
+   Report defects only on lines the change set adds or changes; anything already in the base goes under "outside the change set" as a suggestion. Put any scratch copies under the scratchpad folder, and delete them before reporting.
 4. Start your reply with a line `🐝 <brief ID>` (for example `🐝 R-arch`), then one line per finding, at most 5 per lens:
    `lens · severity (high|medium|low|suggestion) · file:line or source · what is wrong · evidence`
    Use `suggestion` for opinions ("could be structured differently") that aren't defects.

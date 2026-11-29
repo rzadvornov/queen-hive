@@ -39,14 +39,14 @@ Don't interpret a number from a log, report or a single measurement for the user
 ```
 Request: the user's request, word for word.
 Goal: what this brief does towards it, in one sentence.
-Read: which files or sources.
+Read / change: which files or sources; list the files the brief will change, and if more than 8, split the brief first.
 Don't touch: which files (always include the protected paths).
 Check: a command to run and what it must show.
 ```
 For research briefs: `Check: the answer covers X, with file:line or URL for every claim.`
 A brief that gives a builder facts to write into a document marks each one as user-confirmed, verified (with its source), or the Queen's recommendation, and gives one value, never "A/B" alternatives.
 Before each build brief, grep known-issues.md and decisions.md for the brief's area (e.g. "mobile", "cache", "wishlist"), and quote every matching line word for word in the brief, copied from the file, not from memory.
-When one feature spans several surfaces (website, mobile API, app), the first build brief puts the rule in one server function, and every later brief names that function and says to call it with the same arguments instead of rebuilding the rule.
+When one feature spans several surfaces (website, mobile API, app), the first build brief puts the rule in one server function, and every later brief names that function and says to call it with the same arguments instead of rebuilding the rule. When a new surface reuses an existing write function, the first brief also checks that function's guards (ownership, method, allowed statuses inside the write) against decisions.md, and fixes the gaps it finds.
 When another bee is still running on the same machine, name it in the brief ("ignore the running e2e: it is another bee's") and list the folders that belong to it.
 **Never narrow the request.** You haven't read the code or data, so don't restate details from memory: point to where
 they are ("every currency in rates.json", "all callers of parse_date"), and let the bee read them. A scout's list is what it found, not the whole set: pass it on as "including", with its file:line, never as "only".

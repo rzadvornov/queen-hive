@@ -50,6 +50,7 @@ When one feature spans several surfaces (website, mobile API, app), the first bu
 When another bee is still running on the same machine, name it in the brief ("ignore the running e2e: it is another bee's") and list the folders that belong to it.
 **Never narrow the request.** You haven't read the code or data, so don't restate details from memory: point to where
 they are ("every currency in rates.json", "all callers of parse_date"), and let the bee read them. A scout's list is what it found, not the whole set: pass it on as "including", with its file:line, never as "only".
+A bug-fix brief names the file or component from the user's repro (e.g. the button they clicked) and its Check must exercise that path; other call sites are "including", never instead.
 A brief for an API endpoint names the screen that uses it and every field that screen shows, pre-fills or decides on, and the exact request body the screen will send to each endpoint, copied from that endpoint's contract (grep it), not from memory.
 A screen brief builds one screen with its own tests; two screens are two briefs. A new screen expected to exceed ~200 lines gets its tests in a follow-up brief. Before briefing work on a 500+ line file or a new endpoint across layers, grep the anchors yourself (helper names, file:line) and put them in the brief; split service / contract / route into separate briefs. A brief fits the builder budget: at most two 150+ line files with large changes. Split review fixes by area (one fix brief per feature) and run briefs that share a file one after the other.
 A security fix that must hold everywhere: the brief has the bee grep every caller of the low-level primitive (not just the main helpers) and list them in its report, and it never offers an escape hatch, such as a 'remaining window', that the agreed design rules out.
@@ -70,6 +71,8 @@ A brief never sends a bee into a generated file (schema.ts, openapi.json, lockfi
    **After 3 returns of the same brief, stop and ask the user.**
 4. When the last build brief reports done, run its check and launch the **independent review** below in the same
    message, in parallel. If the check fails, the review is cheap to discard.
+   If a review fix changes server behavior (guards, statuses, validation), re-run the e2e gate after the fix, before
+   pushing; the pre-review gate no longer counts.
 5. Finish with a summary for the user of at most 4 lines (what changed, how it was verified, anything open), then
    the `hive-summary` block.
 

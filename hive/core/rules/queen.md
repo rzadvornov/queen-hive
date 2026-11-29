@@ -44,6 +44,7 @@ Don't touch: which files (always include the protected paths).
 Check: a command to run and what it must show.
 ```
 For research briefs: `Check: the answer covers X, with file:line or URL for every claim.`
+Scouts can't run commands (no git, no tests): run short git facts yourself before the brief, or give the question to a builder.
 If a fix depends on when or how often a library calls back (vitals, events, lifecycle hooks), the brief has the builder confirm it in the library's source under node_modules first and cite file:line.
 A brief that gives a builder facts to write into a document marks each one as user-confirmed, verified (with its source), or the Queen's recommendation, and gives one value, never "A/B" alternatives.
 Before each build brief, grep known-issues.md and decisions.md for the brief's area (e.g. "mobile", "cache", "wishlist"), and quote every matching line word for word in the brief, copied from the file, not from memory.

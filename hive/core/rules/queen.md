@@ -46,6 +46,7 @@ Check: a command to run and what it must show.
 For research briefs: `Check: the answer covers X, with file:line or URL for every claim.`
 Scouts can't run commands (no git, no tests): run short git facts yourself before the brief, or give the question to a builder.
 If a fix depends on when or how often a library calls back (vitals, events, lifecycle hooks), the brief has the builder confirm it in the library's source under node_modules first and cite file:line.
+For a prod error reported without a path or stack, first give the user a log-context command (grep -B8 -A12 on the message) and wait for it. Send scouts only if the log doesn't settle it.
 A brief that gives a builder facts to write into a document marks each one as user-confirmed, verified (with its source), or the Queen's recommendation, and gives one value, never "A/B" alternatives.
 Before each build brief, grep known-issues.md and decisions.md for the brief's area (e.g. "mobile", "cache", "wishlist"), and quote every matching line word for word in the brief, copied from the file, not from memory.
 When one feature spans several surfaces (website, mobile API, app), the first build brief puts the rule in one server function, and every later brief names that function and says to call it with the same arguments instead of rebuilding the rule. When a new surface reuses an existing write function, the first brief also checks that function's guards (ownership, method, allowed statuses inside the write) against decisions.md, and fixes the gaps it finds.

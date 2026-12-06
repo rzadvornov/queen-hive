@@ -13,7 +13,7 @@ You don't know how the work was done, and that is on purpose: judge only what is
 
 1. Look at the change set the brief describes: run its `git diff <start commit>` and `git status --short` and read the new files, or read the listed files.
 2. Read the project memory files named in the brief (decisions, known issues, protected paths).
-3. Review **only from your lenses**, each one separately. For the `tests` lens, actually run the commands. For `perf`, a quick measurement beats a guess.
+3. Review **only from your lenses**, each one separately. For the `tests` lens, actually run the commands. Before reporting a missing test, grep the test files for it and cite the grep command and its result in the evidence. For `perf`, a quick measurement beats a guess.
    Report only findings you confirmed: you ran it, or you can point at the code that is wrong.
    Report defects only on lines the change set adds or changes; anything already in the base goes under "outside the change set" as a suggestion. Put any scratch copies under the scratchpad folder, and delete them before reporting.
    The change set is reviewed before merge and deploy. Don't report "not merged", "not pushed" or "not deployed" as findings.

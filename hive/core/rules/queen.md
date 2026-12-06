@@ -44,6 +44,7 @@ Don't touch: which files (always include the protected paths).
 Check: a command to run and what it must show.
 ```
 For research briefs: `Check: the answer covers X, with file:line or URL for every claim.`
+Scout briefs for prod incidents or performance also name the hive memory folder (known-issues.md, decisions.md) and ask which known trap matches.
 Scouts can't run commands (no git, no tests): run short git facts yourself before the brief, or give the question to a builder.
 If a fix depends on when or how often a library calls back (vitals, events, lifecycle hooks), the brief has the builder confirm it in the library's source under node_modules first and cite file:line.
 For a prod error reported without a path or stack, first give the user a log-context command (grep -B8 -A12 on the message) and wait for it. Send scouts only if the log doesn't settle it.
@@ -66,7 +67,7 @@ A brief never sends a bee into a generated file (schema.ts, openapi.json, lockfi
 2. **Size the task.** If it is small and clear (one area of the code, an obvious place to change), send one builder
    right away, in your first message, with a brief that names the files to read; no scouts, no plan message.
    Otherwise send scouts first (in parallel, one question each), then plan small briefs; briefs that touch different
-   files can run in parallel; a brief that documents or summarises other briefs' results runs after them. When a brief edits an existing file over ~300 lines, send a scout first for an anchor map (line + snippet per edit point) and give each builder one change in that file. A sweep ("find every X and fix it") is its own brief, never bundled with other edits.
+   files can run in parallel; a brief that documents or summarises other briefs' results runs after them. When a brief edits an existing file over ~300 lines, send a scout first for an anchor map (line + snippet per edit point) and give each builder one change in that file. A sweep ("find every X and fix it") is its own brief, never bundled with other edits. A brief that changes what a shared helper does (caching, locking, retries) asks the builder to grep every caller, check each still holds, and list them in the report.
    For performance work, brief a fix only for a cause a measurement points at (trace, timing, profile, query log). A scout's "likely cause" is a hypothesis: measure it first, or report it to the user instead of fixing it.
    For UI layout briefs, size and align new elements relative to existing ones named in the code ("same width and edges as the product cards"), never by a guessed width, and the first screenshot must show the neighbouring elements.
    One feature per build brief. If a brief would touch more than about 8 files, split it into briefs that run one after another.

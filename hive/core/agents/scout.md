@@ -4,7 +4,7 @@ description: Read-only worker bee for research in code, files, documents or on t
 tools: Read, Grep, Glob, WebSearch, WebFetch
 model: claude-haiku-5-5
 effort: medium
-autoCompactWindow: 100000
+autoCompactWindow: 200000
 background: false
 color: cyan
 ---

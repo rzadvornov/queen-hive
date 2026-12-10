@@ -192,7 +192,7 @@ def test_codex_command_and_home(tmp_path, fake_bin, monkeypatch, hive_home):
     assert 'model = "gpt-5.4"' in scout and 'sandbox_mode = "read-only"' in scout
     builder = (root / "agents" / "builder.toml").read_text()
     assert 'model = "gpt-5.4-mini"' in builder
-    assert 'model_reasoning_effort = "medium"' in builder and "model_auto_compact_token_limit = 100000" in builder
+    assert 'model_reasoning_effort = "medium"' in builder and "model_auto_compact_token_limit = 200000" in builder
     nickname = re.search(r'nickname_candidates = \["([^"]*)"\]', builder).group(1)
     assert nickname == "Builder bee" and re.fullmatch(r"[A-Za-z0-9 _-]+", nickname)   # Codex rejects the role otherwise
     hooks = json.loads((root / "hooks.json").read_text())["hooks"]

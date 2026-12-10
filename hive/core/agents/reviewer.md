@@ -4,7 +4,7 @@ description: Independent worker bee that reviews finished work from one lens (go
 tools: Read, Grep, Glob, Bash, WebFetch
 model: claude-haiku-5-5
 effort: medium
-autoCompactWindow: 100000
+autoCompactWindow: 200000
 background: false
 color: purple
 ---

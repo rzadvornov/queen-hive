@@ -74,6 +74,15 @@ def test_run_checks(tmp_path):
     assert verify.passed(results) is False and verify.passed([]) is None
 
 
+def test_verify_checks_show_progress(capsys, tmp_path):
+    verify.run_checks(["true", "false"], tmp_path, progress=True)
+    lines = capsys.readouterr().out.splitlines()
+    assert lines[0] == "running checks: true…" and lines[1].startswith("   ok in ") and lines[1].endswith("s")
+    assert lines[2] == "running checks: false…" and lines[3].startswith("   failed in ")
+    verify.run_checks(["true"], tmp_path)
+    assert capsys.readouterr().out == ""
+
+
 def test_report_prints(capsys, tmp_path):
     record = {
         "queen": {"key": "opus-5.5", "name": "Claude Opus 5.5"}, "workers": {"name": "Claude Haiku 5.5"},

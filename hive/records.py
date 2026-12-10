@@ -84,7 +84,7 @@ def finish(job: Job, pdir: Path, run_dir: Path, start, session_id: str, workspac
         cmds = verify.acceptance_commands(job.done, trace.summary, memory.commands(pdir))
         if last:   # the files are as the last job left them
             cmds = approved(cmds, job, pdir, headless)
-        results = verify.run_checks(cmds, job.folders[0]) if cmds and last else []
+        results = verify.run_checks(cmds, job.folders[0], progress=not headless and ui.interactive()) if cmds and last else []
         log = EventLog(job_dir / "events.jsonl")
         for res in results:
             log.emit("acceptance", **res)

@@ -2,12 +2,16 @@
 
 import re
 import subprocess
+import time
 from pathlib import Path
 
 
-def run_checks(commands: list[str], cwd: Path, timeout: int = 900) -> list[dict]:
+def run_checks(commands: list[str], cwd: Path, timeout: int = 900, progress: bool = False) -> list[dict]:
     results = []
     for command in commands:
+        if progress:
+            print(f"running checks: {command}…", flush=True)
+        started = time.monotonic()
         try:
             out = subprocess.run(command, shell=True, cwd=cwd, capture_output=True, text=True, timeout=timeout)
             output = (out.stdout + out.stderr).strip()
@@ -15,6 +19,8 @@ def run_checks(commands: list[str], cwd: Path, timeout: int = 900) -> list[dict]
                             "tail": "\n".join(output.splitlines()[-15:])})
         except subprocess.TimeoutExpired:
             results.append({"command": command, "ok": False, "code": None, "tail": f"timed out after {timeout}s"})
+        if progress:
+            print(f"   {'ok' if results[-1]['ok'] else 'failed'} in {time.monotonic() - started:.1f}s", flush=True)
     return results
 
 
